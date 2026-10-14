@@ -137,17 +137,9 @@ TOML and shell injection into JSON `scripts` values. Install the corresponding
 Tree-sitter parsers to use them. Queries take effect while the plugin is on the
 runtime path, including when another colorscheme is active.
 
-## Ghostty
-
-Companion terminal themes are included in [`extras/ghostty/`](extras/ghostty):
-
-- `luna-adapted-dark`
-- `luna-adapted-light`
-
-Copy them into Ghostty's user themes directory and select the desired theme in
-its configuration. Each Neovim variant matches its companion's sixteen ANSI
-colors. The light variant retains Luna's original pastel bright ANSI slots,
-which have less contrast on ivory than the deeper editor syntax colors.
+## Extras
+- ghostty
+- bat
 
 ## Development
 
