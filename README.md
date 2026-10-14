@@ -16,7 +16,7 @@ vim.o.background = "dark" -- use "light" for the light variant
 
 return {
   {
-    "fng0010/luna-adapted.nvim",
+    "fevi-x/luna-adapted.nvim",
     main = "luna-adapted",
     lazy = false,
     priority = 1000,
