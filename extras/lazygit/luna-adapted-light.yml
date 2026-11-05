@@ -1,0 +1,19 @@
+# Luna Adapted Light. Pair with a light terminal background (#faf8f4).
+gui:
+  colorScheme: light
+  theme:
+    activeBorderColor: ["#2f6b9e", bold]
+    inactiveBorderColor: ["#b3afa8"]
+    searchingActiveBorderColor: ["#9c5f2a", bold]
+    optionsTextColor: ["#2f6b9e"]
+    selectedLineFgColor: ["#26262b", bold]
+    selectedLineBgColor: ["#b9cde6"]
+    inactiveViewSelectedLineBgColor: ["#eeece7"]
+    cherryPickedCommitFgColor: ["#8559a0"]
+    cherryPickedCommitBgColor: ["#e9dfed"]
+    markedBaseCommitFgColor: ["#faf8f4"]
+    markedBaseCommitBgColor: ["#9c5f2a"]
+    unstagedChangesColor: ["#b64848"]
+    defaultFgColor: ["#26262b"]
+    authorColors:
+      "*": "#8559a0"

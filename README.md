@@ -140,6 +140,7 @@ runtime path, including when another colorscheme is active.
 ## Extras
 - ghostty
 - bat
+- [lazygit](extras/lazygit/README.md) (dark and light)
 
 ## Development
 
