@@ -168,6 +168,6 @@ Derived from [WTFox/luna.nvim](https://github.com/WTFox/luna.nvim) by A. Fox,
 using source revision `727c19334528e1b8939f518d1ea43c4e62d98f91`. The original
 dark design is preserved, with a light adaptation added in this repository.
 
-This theme was made with GPT-6.1 Sol.
+This theme was made with GPT-6.1 Sol and Gemini 4 Neon.
 
 [MIT license](LICENSE). The original copyright notice is preserved.
