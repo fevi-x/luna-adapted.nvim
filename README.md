@@ -10,7 +10,6 @@ violet and sage accents to warm ivory surfaces with deeper, readable ink.
 Requires **Neovim 0.10+** and a terminal with true-color support. No plugin
 dependencies are required.
 
-
 ```lua
 vim.o.background = "dark" -- use "light" for the light variant
 
@@ -28,7 +27,6 @@ return {
   },
 }
 ```
-
 
 ## Preview
 
@@ -138,12 +136,14 @@ Tree-sitter parsers to use them. Queries take effect while the plugin is on the
 runtime path, including when another colorscheme is active.
 
 ## Extras
+
 - ghostty
 - bat
 - [lazygit](extras/lazygit/README.md) (dark and light)
 - [OpenCode v2](extras/opencode/README.md) (dark and light)
 - [Codex CLI](extras/codex/README.md) (dark and light)
 - [Zed](extras/zed/README.md) (dark and light)
+- [Rex](extras/rex/README.md) (dark and light)
 
 ## Development
 
@@ -167,7 +167,5 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for development guidance.
 Derived from [WTFox/luna.nvim](https://github.com/WTFox/luna.nvim) by A. Fox,
 using source revision `727c19334528e1b8939f518d1ea43c4e62d98f91`. The original
 dark design is preserved, with a light adaptation added in this repository.
-
-This theme was made with GPT-6.1 Sol and Gemini 4 Neon.
 
 [MIT license](LICENSE). The original copyright notice is preserved.
