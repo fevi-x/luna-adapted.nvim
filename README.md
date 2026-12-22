@@ -113,7 +113,7 @@ vim.cmd.colorscheme("luna-adapted")
 Includes built-in syntax, Tree-sitter, LSP semantic tokens, diagnostics, diffs,
 terminal colors and optional groups for:
 
-- Avante, Blink, CopilotChat, Dashboard, Dressing and Diffview
+- Avante, Blink, Bufferline, CopilotChat, Dashboard, Dressing and Diffview
 - Flash, FzfLua, GitSigns, Grapple, Incline, Lazy and Leap
 - Mini.statusline, Neo-tree, Render Markdown, Snacks and Telescope
 - Tree-sitter Context, Trouble and Which-key
@@ -129,6 +129,15 @@ require("lualine").setup({
 The named lualine theme follows variant changes and preserves your configured
 sections. If you change Luna Adapted options, reload the colorscheme to apply
 them to lualine as well.
+
+For `bufferline.nvim`, pass the highlights helper so filetype icon backgrounds
+also match the active and inactive tab surfaces across variant changes:
+
+```lua
+require("bufferline").setup({
+  highlights = require("luna-adapted.bufferline").get(),
+})
+```
 
 Query extensions in `after/queries/` cover JavaScript, TypeScript, TSX, Bash,
 TOML and shell injection into JSON `scripts` values. Install the corresponding

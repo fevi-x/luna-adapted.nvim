@@ -55,6 +55,16 @@ LUALINE                                              *luna-adapted-lualine*
 <
 Load the colorscheme first. The named theme follows variant changes.
 
+BUFFERLINE                                        *luna-adapted-bufferline*
+>
+    require("bufferline").setup({
+      highlights = require("luna-adapted.bufferline").get(),
+    })
+<
+This helper matches inactive tabs to the editor background and highlights
+the active tab. It updates tab and icon backgrounds when the background
+option changes.
+
 CREDITS                                              *luna-adapted-credits*
 
 Derived from WTFox/luna.nvim by A. Fox. MIT licensed; see LICENSE.

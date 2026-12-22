@@ -41,6 +41,19 @@ for _, variant in ipairs({ "dark", "light" }) do
   eq(hl("Function").fg, hex(expected_function[variant]), "function")
   eq(hl("@lsp.type.keyword").fg, hex(c.keyword), "semantic token")
   eq(hl("NeoTreeDirectoryName").fg, hex(c.grey_light), "plugin")
+  eq(hl("TabLine").bg, hex(c.bg), "tabline background matches editor")
+  eq(hl("TabLineFill").bg, hex(c.bg), "tabline fill matches editor")
+  eq(hl("TabLineSel").bg, hex(c.bg_alt), "active tab matches branch surface")
+  eq(hl("BufferLineFill").bg, hex(c.bg), "bufferline fill matches editor")
+  eq(hl("BufferLineBackground").bg, hex(c.bg), "bufferline inactive tab matches editor")
+  eq(hl("BufferLineBufferSelected").bg, hex(c.bg_alt), "bufferline active tab matches branch surface")
+  eq(hl("BufferLineIndicatorSelected").fg, hex(c.bg_alt), "bufferline active indicator")
+  eq(hl("FloatBorder").fg, hex(c.float_border), "float border color")
+  local bufferline_theme = require("luna-adapted.bufferline").get()()
+  eq(bufferline_theme.fill.bg, c.bg, "bufferline helper fill")
+  eq(bufferline_theme.background.bg, c.bg, "bufferline helper inactive tab")
+  eq(bufferline_theme.buffer_selected.bg, c.bg_alt, "bufferline helper active tab")
+  eq(bufferline_theme.buffer_selected.italic, false, "bufferline helper active italic")
   for _, key in ipairs({ "fg", "comment", "keyword", "func", "type", "string", "error", "warning", "info", "hint", "ok" }) do
     assert(contrast(c[key], c.bg) >= 4.5, variant .. " " .. key .. " contrast")
   end
@@ -77,6 +90,13 @@ for _, variant in ipairs({ "dark", "light", "dark", "light" }) do
   eq(hl("Normal").bg, hex(expected_bg[variant]), "automatic editor switch")
   eq(hl("Function").fg, hex(expected_function[variant]), "automatic syntax switch")
   eq(hl("NeoTreeDirectoryName").fg, hex(theme.colors.grey_light), "automatic plugin switch")
+  eq(hl("BufferLineFill").bg, hex(expected_bg[variant]), "automatic bufferline fill switch")
+  eq(hl("BufferLineBufferSelected").bg, hex(theme.colors.bg_alt), "automatic bufferline active switch")
+  eq(
+    require("luna-adapted.bufferline").get()().buffer_selected.bg,
+    theme.colors.bg_alt,
+    "automatic bufferline helper switch"
+  )
   eq(vim.g.terminal_color_4, expected_function[variant], "automatic terminal switch")
 end
 assert(refreshes >= 4, "background changes should refresh lualine")
@@ -124,6 +144,18 @@ for _, variant in ipairs({ "dark", "light" }) do
   assert(called)
   eq(hl("Normal").bg, nil, "transparent editor")
   eq(hl("NormalFloat").bg, nil, "transparent float")
+  eq(hl("TabLine").bg, nil, "transparent tabline")
+  eq(hl("TabLineFill").bg, nil, "transparent tabline fill")
+  eq(hl("TabLineSel").bg, hex(theme.colors.bg_alt), "active tab retains surface when transparent")
+  eq(hl("BufferLineFill").bg, nil, "transparent bufferline fill")
+  eq(hl("BufferLineBufferSelected").bg, hex(theme.colors.bg_alt), "active bufferline retains surface when transparent")
+  local bl_transparent = require("luna-adapted.bufferline").get({ buffer_selected = { underline = true } })()
+  eq(bl_transparent.fill.bg, "NONE", "transparent bufferline helper fill")
+  eq(bl_transparent.buffer_selected.bg, theme.colors.bg_alt, "transparent bufferline helper active tab")
+  eq(bl_transparent.buffer_selected.underline, true, "bufferline helper overrides")
+  vim.g.colors_name = "other"
+  eq(require("luna-adapted.bufferline").get()(), {}, "bufferline helper yields to other colorschemes")
+  vim.g.colors_name = "luna-adapted"
   eq(hl("Keyword").fg, hex("#454545"), "accent zero")
   eq(hl("Function").fg, hex("#123456"), "highlight hook")
   local bar = require("lualine.themes.luna-adapted")
@@ -135,15 +167,20 @@ for _, variant in ipairs({ "dark", "light" }) do
   eq(hl("Function").fg, hex(expected_function[variant]), "fresh palette after hooks")
 end
 
--- The optional source checkout verifies full dark highlight parity with Luna.
+-- The optional source checkout verifies dark highlight parity with Luna,
+-- excluding intentional tabline and bufferline additions.
 local sibling = vim.fn.fnamemodify(vim.fn.getcwd(), ":h") .. "/luna.nvim"
 if vim.fn.isdirectory(sibling) == 1 then
   vim.opt.runtimepath:append(sibling)
   local original = require("luna.groups").setup(require("luna.palette"), require("luna.config").defaults)
-  local adapted = require("luna-adapted.groups").setup(
-    require("luna-adapted.palette").get("dark"), require("luna-adapted.config").defaults, "dark"
-  )
-  eq(adapted, original, "complete original dark highlight parity")
+  local adapted_opts = require("luna-adapted.config").extend({ plugins = { bufferline = false } })
+  local adapted =
+    require("luna-adapted.groups").setup(require("luna-adapted.palette").get("dark"), adapted_opts, "dark")
+  for _, name in ipairs({ "TabLine", "TabLineFill", "TabLineSel" }) do
+    original[name] = nil
+    adapted[name] = nil
+  end
+  eq(adapted, original, "dark highlight parity outside tabline changes")
   vim.cmd.colorscheme("luna")
   eq(hl("Normal").bg, hex("#060606"), "original can coexist")
   vim.cmd.colorscheme("luna-adapted")
