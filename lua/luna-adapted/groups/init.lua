@@ -5,6 +5,7 @@ local M = {}
 M.plugins = {
   ["avante.nvim"] = "avante",
   ["blink.cmp"] = "blink",
+  ["bufferline.nvim"] = "bufferline",
   ["CopilotChat.nvim"] = "copilotchat",
   ["dashboard-nvim"] = "dashboard",
   ["dressing.nvim"] = "dressing",
